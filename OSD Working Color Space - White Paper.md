@@ -1,4 +1,4 @@
-# OSD Working Color Space
+# OSD Working Color Space - White Paper
 
 
 ## Intro
@@ -71,7 +71,6 @@ $$
 \qquad \text{where } \mathrm{OSDLog8P413} < E
 $$
 
-___
 
 ### Constants
 
@@ -87,7 +86,6 @@ E &= 0.119744868035 = \mathrm{LogToeThreshold}
 \end{aligned}
 $$
 
-___
 
 ### Signal Definition and Operating Range
 
@@ -232,4 +230,5 @@ The following table details the relationship between photographic stops (relativ
 |     8 |       46.08 |  0.88220821 |         902 |        3613 |
 |     9 |       92.16 |  0.94085924 |         962 |        3853 |
 |    10 |      184.32 |  0.99951026 |        1022 |        4093 |
+
 |    11 |      368.64 |  1.05816129 |        1082 |        4333 |
