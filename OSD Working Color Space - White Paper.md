@@ -53,7 +53,6 @@ C \cdot (\mathrm{SceneLinear} - D) + E
 \qquad \text{where } \mathrm{SceneLinear} < D
 $$
 
-___
 
 ### Decoding Function
 
@@ -85,6 +84,8 @@ D &= 0.005625 = \mathrm{LinToeThreshold} \\
 E &= 0.119744868035 = \mathrm{LogToeThreshold}
 \end{aligned}
 $$
+
+___
 
 
 ### Signal Definition and Operating Range
@@ -232,3 +233,4 @@ The following table details the relationship between photographic stops (relativ
 |    10 |      184.32 |  0.99951026 |        1022 |        4093 |
 
 |    11 |      368.64 |  1.05816129 |        1082 |        4333 |
+
