@@ -9,3 +9,19 @@ It is a personal working color space, and passion project, designed around a spe
 1. **OSD Log8P413**: A logarithmic transfer function where **eight printer-light points** correspond precisely to **one stop** of exposure.
 2. **OSD Wide Gamut**: A working color gamut optimized to encompass industry-standard production gamuts without introducing excessive volume.
 
+
+
+
+Pour ChatGPT : 
+
+La raison que je n'utilise pas DaVinci Wide Gamut Intermediate :
+* Réponse non "linéaire" de l'exposision avec le offset.
+* Middle Gray point too low personnaly - .336 instead of .413, closer to Cineon middle gray arround .435
+
+La raison que je n'utilise pas ACEScct :
+* Réponse linéaire de l'exposition ("pure log"), mais réponse très forte du toe.
+* Gamut AP1 utilise le ACESwhite, nécessitant un CAT qui est une étape de trop dans 90% des projets que je colorise.
+* Gamut AP1 trop restrain (gamut clipping), et angle de du gamut shift les couleurs en log (skintone trop "jaune") 
+
+La raison que je n'utilise pas ACEScc :
+* Aucun toe pour smoother les noirs lors d'ajustemente extrême.
