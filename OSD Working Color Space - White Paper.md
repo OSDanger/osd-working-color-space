@@ -1,5 +1,6 @@
 # OSD Working Color Space - White Paper
 
+Date : 13rd January 2026
 
 ## Intro
 **OSD Working Color Space**, also known as **OSDwcs**, is a scene-referred working color space designed to facilitate the use of **legacy color grading tools** within a modern color-managed workflow.
@@ -202,7 +203,19 @@ $$
 $$
 
 
-[ÉCRIRE ICI QUE DANS LE CAS D'UTILISATION DE ACES, on devrait utiliser CAT02 pour le CAT.]
+### OSDwg to ACES AP0 Conversion
+
+When converting OSD Wide Gamut to ACES AP0 (SMPTE ST 2065-1), a CAT02 chromatic adaptation is applied to convert from the D65 white point to the ACES white point.
+The conversion from OSD Wide Gamut to ACES AP0 is defined as follows :
+
+[matrix here]
+
+
+### ACES AP0 to OSDwg Conversion
+
+The conversion from ACES AP0 to OSD Wide Gamut is defined as follows :
+
+[matrix here]
 
 
 ___
@@ -231,6 +244,6 @@ The following table details the relationship between photographic stops (relativ
 |     8 |       46.08 |  0.88220821 |         902 |        3613 |
 |     9 |       92.16 |  0.94085924 |         962 |        3853 |
 |    10 |      184.32 |  0.99951026 |        1022 |        4093 |
-
 |    11 |      368.64 |  1.05816129 |        1082 |        4333 |
+
 
