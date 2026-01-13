@@ -1,0 +1,13 @@
+.DS_Store
+
+venv/
+env/
+.env
+
+__pycache__/
+*.py[cod]
+
+*.png
+# but enable access to .png inside those folder.	
+!assets/**/*.png
+!docs/**/*.png

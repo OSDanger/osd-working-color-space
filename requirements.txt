@@ -1,0 +1,22 @@
+# --- Core Science ---
+colour-science==0.4.7
+numpy==2.4.1
+scipy==1.17.0
+
+# --- Plotting & Images ---
+matplotlib==3.10.8
+pillow==12.1.0
+
+# --- Dependencies ---
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.61.1
+kiwisolver==1.4.9
+packaging==25.0
+pyparsing==3.3.1
+python-dateutil==2.9.0.post0
+six==1.17.0
+
+# --- Legacy ---
+importlib_resources==6.5.2
+zipp==3.23.0
