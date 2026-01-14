@@ -118,11 +118,13 @@ OSD Log8P413 is designed to align with the DaVinci Resolve's printer-light step 
 To balance adjustment precision with dynamic range, the curve is defined such that **eight printer-light points equal one photographic stop**.
 
 This results in the following quantization steps:
+
 $$
 \Delta \mathrm{CV}_{10\text{-bit}}^{\text{per stop}} = 8 \times 7.5 = 60
 $$
 
 In normalized floating-point representation over the $[0,1]$ range:
+
 $$
 \Delta_{\text{norm}}^{\text{per stop}} = \frac{60}{1023} \approx 0.058651026393
 $$
@@ -245,5 +247,6 @@ The following table details the relationship between photographic stops (relativ
 |     9 |       92.16 |  0.94085924 |         962 |        3853 |
 |    10 |      184.32 |  0.99951026 |        1022 |        4093 |
 |    11 |      368.64 |  1.05816129 |        1082 |        4333 |
+
 
 
