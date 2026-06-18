@@ -42,49 +42,25 @@ ___
 
 The function for encoding relative scene linear values is defined as follows:
 
-$$
-\mathrm{OSDLog8P413} =
-\log_2\!\left(\frac{\mathrm{SceneLinear}}{0.18}\right)\cdot A + B
-\qquad \text{where } \mathrm{SceneLinear} \ge D
-$$
+$$ \mathrm{OSDLog8P413} = \log_2\!\left(\frac{\mathrm{SceneLinear}}{0.18}\right)\cdot A + B \qquad \text{where } \mathrm{SceneLinear} \ge D $$
 
-$$
-\mathrm{OSDLog8P413} =
-C \cdot (\mathrm{SceneLinear} - D) + E
-\qquad \text{where } \mathrm{SceneLinear} < D
-$$
+$$ \mathrm{OSDLog8P413} = C \cdot (\mathrm{SceneLinear} - D) + E \qquad \text{where } \mathrm{SceneLinear} < D $$
 
 
 ### Decoding Function
 
 The function for reconstructing relative scene linear values from OSD Log8P413, is defined as follows:
 
-$$
-\mathrm{SceneLinear} =
-2^{\frac{\mathrm{OSDLog8P413} - B}{A}} \cdot 0.18
-\qquad \text{where } \mathrm{OSDLog8P413} \ge E
-$$
+$$ \mathrm{SceneLinear} = 2^{\frac{\mathrm{OSDLog8P413} - B}{A}} \cdot 0.18 \qquad \text{where } \mathrm{OSDLog8P413} \ge E $$
 
-$$
-\mathrm{SceneLinear} =
-\frac{\mathrm{OSDLog8P413} - E}{C} + D
-\qquad \text{where } \mathrm{OSDLog8P413} < E
-$$
+$$ \mathrm{SceneLinear} = \frac{\mathrm{OSDLog8P413} - E}{C} + D \qquad \text{where } \mathrm{OSDLog8P413} < E $$
 
 
 ### Constants
 
 The following constants define the OSD Log8P413 curve:
 
-$$
-\begin{aligned}
-A &= 0.058651026393 \\
-B &= 0.413 \\
-C &= 15.042763541364 \\
-D &= 0.005625 = \mathrm{LinToeThreshold} \\
-E &= 0.119744868035 = \mathrm{LogToeThreshold}
-\end{aligned}
-$$
+$$ \begin{aligned} A &= 0.058651026393 \\ B &= 0.413 \\ C &= 15.042763541364 \\ D &= 0.005625 = \mathrm{LinToeThreshold} \\ E &= 0.119744868035 = \mathrm{LogToeThreshold} \end{aligned} $$
 
 ___
 
@@ -93,15 +69,11 @@ ___
 
 Scene Linear represents relative scene-referred linear light, where Scene Linear middle gray is normalized as follows:
 
-$$
-\mathrm{SceneLinear}_{\text{mid-gray}} = 0.18
-$$
+$$ \mathrm{SceneLinear}_{\text{mid-gray}} = 0.18 $$
 
 OSD Log8P413 encodes middle gray at the normalized value:
 
-$$
-\mathrm{OSDLog8P413}(0.18) = 0.413
-$$
+$$ \mathrm{OSDLog8P413}(0.18) = 0.413 $$
 
 **Dynamic Range**: The curve encodes approximately **15 stops** of dynamic range within the normalized $[0,1]$ signal range, distributed as:
 - **5 stops below** middle gray (down to the linear toe threshold).
@@ -119,21 +91,15 @@ To balance adjustment precision with dynamic range, the curve is defined such th
 
 This results in the following quantization steps:
 
-$$
-\Delta \mathrm{CV}_{10\text{-bit}}^{\text{per stop}} = 8 \times 7.5 = 60
-$$
+$$ \Delta \mathrm{CV}_{10\text{-bit}}^{\text{per stop}} = 8 \times 7.5 = 60 $$
 
 In normalized floating-point representation over the $[0,1]$ range:
 
-$$
-\Delta_{\text{norm}}^{\text{per stop}} = \frac{60}{1023} \approx 0.058651026393
-$$
+$$ \Delta_{\text{norm}}^{\text{per stop}} = \frac{60}{1023} \approx 0.058651026393 $$
 
 and per printer-light point:
 
-$$
-\Delta_{\text{norm}}^{\text{per printer light}} = \frac{7.5}{1023} \approx 0.007331378299
-$$
+$$ \Delta_{\text{norm}}^{\text{per printer light}} = \frac{7.5}{1023} \approx 0.007331378299 $$
 
 
 | Exposure Change        | DaVinci Resolve Printer Lights | ΔCV (10-bit) | ΔNormalized |
@@ -178,31 +144,13 @@ The RGB primaries of OSD Wide Gamut are defined as follows:
 
 The conversion from OSD Wide Gamut to CIE 1931 XYZ is defined as follows:
 
-$$
-\begin{bmatrix} X \\ Y \\ Z \end{bmatrix} =
-\begin{bmatrix}
-  0.7153732 & 0.1395076 & 0.0955752 \\
-  0.2666946 & 0.8738786 & -0.1405732 \\
-  -0.1096615 & -0.0591619 & 1.2578811 \\
-\end{bmatrix}
-\cdot
-\begin{bmatrix} R_{\mathrm{OSDwg}} \\ G_{\mathrm{OSDwg}} \\ B_{\mathrm{OSDwg}} \end{bmatrix}
-$$
+$$ \begin{bmatrix} X \\ Y \\ Z \end{bmatrix} = \begin{bmatrix} 0.7153732 & 0.1395076 & 0.0955752 \\ 0.2666946 & 0.8738786 & -0.1405732 \\ -0.1096615 & -0.0591619 & 1.2578811 \\ \end{bmatrix} \cdot \begin{bmatrix} R_{\mathrm{OSDwg}} \\ G_{\mathrm{OSDwg}} \\ B_{\mathrm{OSDwg}}  \end{bmatrix} $$
 
 ### CIE XYZ to OSDwg Conversion
 
 The conversion from CIE 1931 XYZ to OSD Wide Gamut is defined as follows:
 
-$$
-\begin{bmatrix} R_{\mathrm{OSDwg}} \\ G_{\mathrm{OSDwg}} \\ B_{\mathrm{OSDwg}} \end{bmatrix} =
-\begin{bmatrix}
-  1.4674425 & -0.2436571 & -0.1387275 \\
-  -0.4305195 & 1.2245318 & 0.1695576 \\
-  0.1076823 & 0.0363515 & 0.7908683 \\
-\end{bmatrix}
-\cdot
-\begin{bmatrix} X \\ Y \\ Z \end{bmatrix}
-$$
+$$ \begin{bmatrix} R_{\mathrm{OSDwg}} \\ G_{\mathrm{OSDwg}} \\ B_{\mathrm{OSDwg}} \end{bmatrix} = \begin{bmatrix} 1.4674425 & -0.2436571 & -0.1387275 \\ -0.4305195 & 1.2245318 & 0.1695576 \\ 0.1076823 & 0.0363515 & 0.7908683 \\ \end{bmatrix} \cdot \begin{bmatrix} X \\ Y \\ Z \end{bmatrix} $$
 
 
 ### OSDwg to ACES AP0 Conversion
