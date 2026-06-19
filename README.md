@@ -27,7 +27,10 @@ La raison que je n'utilise pas ACEScc :
 * Aucun toe pour smoother les noirs lors d'ajustemente extrême.
 ___
 
-
+## Credits & License
+**OSD Working Color Space (OSDwcs)**  
+Developed by Olivier Séguin-Dang  
+Source: `https://codeberg.org/OSDanger/osd-working-color-space`  
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
