@@ -127,6 +127,7 @@ All chromaticity values are defined using the **CIE 1931 2 Degree Standard Obser
     </td>
   </tr>
 </table>
+
 ___
 
 ### RGB Primaries
