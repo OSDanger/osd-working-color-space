@@ -114,12 +114,19 @@ OSDwg is explicitly optimized to fully encompass key production camera gamuts, i
 All chromaticity values are defined using the **CIE 1931 2 Degree Standard Observer**.
 
 
-<div align="center">
-  <img src="./images/osd-wg_cie1931/1_OSDwg_CIE1931graph_CinemaCamera_Titled.png" alt="OSD Log8P413" width="500"/>
-</div>
-
-
-*Figure __ : OSD Wide Gamut 1931 CIE xy Chromaticity Diagram*
+<table align="center" style="border: none;">
+  <tr>
+    <td style="text-align: center; border: none;">
+      <img src="./images/osd-wg_cie1931/1_OSDwg_CIE1931graph_CinemaCamera_Titled.png" width="400" />
+    </td>
+    <td style="text-align: center; border: none;">
+      <img src="./images/osd-wg_cie1931/2_OSDwg_CIE1931graph_Display_Titled.png" width="400" />
+    </td>
+    <td style="text-align: center; border: none;">
+      <img src="./images/osd-wg_cie1931/3_OSDwg_CIE1931graph_WorkingSpace_Titled.png" width="400" />
+    </td>
+  </tr>
+</table>
 ___
 
 ### RGB Primaries
