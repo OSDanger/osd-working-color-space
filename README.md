@@ -30,7 +30,7 @@ ___
 ## Credits & License
 **OSD Working Color Space (OSDwcs)**  
 Developed by Olivier Séguin-Dang  
-Source: `https://codeberg.org/OSDanger/osd-working-color-space`  
+Source: https://codeberg.org/OSDanger/osd-working-color-space
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
