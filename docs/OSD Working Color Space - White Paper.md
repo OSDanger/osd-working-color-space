@@ -17,11 +17,9 @@ A defining characteristic of OSD Log8P413 is the alignment of **eight printer-li
 OSD Log8P413 is intended for internal processing and is not designed as a camera capture encoding or a delivery format.
 
 
-
-
-<img src="./images/osd-log8p413/osd-log8p413_encoding-transfer-characteristic.png" alt="Osd Log8P413" width="500"/>
-
-[OSD Log8P413 encoding transfer characteristic](./images/osd-log8p413/osd-log8p413_encoding-transfer-characteristic.png)
+<div align="center">
+  <img src="./images/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
+</div>
 
 ___
 

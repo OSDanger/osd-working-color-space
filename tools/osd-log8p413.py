@@ -84,7 +84,7 @@ def plot_osd_curve():
     )
     ax1.set_ylabel("Normalized Signal (Float)", fontsize=10, weight="normal")
     ax1.set_title(
-        "OSD Log8P413 Encoding Transfer Characteristic",
+        "OSD Log8P413 Encoding Transfer Function",
         fontsize=14,
         weight="normal",
         pad=20,
@@ -187,7 +187,7 @@ def plot_osd_curve():
 
     # Sauvegarde
     plt.tight_layout()
-    filename = "osd-log8p413_encoding-transfer-characteristic.png"
+    filename = "osd-log8p413_encoding-transfer-function.png"
     plt.savefig(filename, dpi=300)
     print(f"Graphique généré : {filename}")
 
