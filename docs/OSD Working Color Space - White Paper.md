@@ -173,7 +173,7 @@ ___
 
 ## Appendix A — OSD Log8P413 Reference Table
 
-The following table details the relationship between photographic stops (relative to Middle Gray), Scene Linear values, Normalized OSD Log8P413 values, and their integer representations in 10-bit (0–1023) and 12-bit (0–4095) full ranges. Integer values are rounded to the nearest whole number.
+The following table details the relationship between photographic stops (relative to Middle Gray), Scene Linear values, Normalized OSD Log8P413 values, and their integer representations in 10-bit (0–1023) and 12-bit (0–4094) full ranges. Integer values are rounded to the nearest whole number.
 
 
 | Stops | Scene Linear | OSD Log8P413 | 10-bit Full | 12-bit Full |

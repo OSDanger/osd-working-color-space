@@ -1,0 +1,67 @@
+/*    
+    OSD Input Device Transform
+
+    by Olivier Seguin-Dang
+
+    v1.1 - 2025-09-01
+*/
+
+//OSD Log8P413 to Linear
+__DEVICE__ float3 osdlog8p413_to_lin (float3 rgb) {
+
+    rgb.x = rgb.x >= 0.119744868035f ? _powf(2.f,((rgb.x - 0.413f) / 0.058651026393f)) * 0.18f : (((rgb.x - 0.119744868035f) / 15.042763541364f) + 0.005625f);
+    rgb.y = rgb.y >= 0.119744868035f ? _powf(2.f,((rgb.y - 0.413f) / 0.058651026393f)) * 0.18f : (((rgb.y - 0.119744868035f) / 15.042763541364f) + 0.005625f);
+    rgb.z = rgb.z >= 0.119744868035f ? _powf(2.f,((rgb.z - 0.413f) / 0.058651026393f)) * 0.18f : (((rgb.z - 0.119744868035f) / 15.042763541364f) + 0.005625f);
+
+    return rgb;
+}
+
+
+//Gamut Matrices - OSDwg_op8 (Custom Gamut - D65)
+__DEVICE__ float3 osdwg_op8_to_xyz (float3 rgb) {
+    
+    float3 xyz_out;
+
+    xyz_out.x = (rgb.x * 0.7153732f) + (rgb.y * 0.1395076f) + (rgb.z * 0.0955752f);
+    xyz_out.y = (rgb.x * 0.2666946f) + (rgb.y * 0.8738786f) + (rgb.z * -0.1405732f);
+    xyz_out.z = (rgb.x * -0.1096615f) + (rgb.y * -0.0591619f) + (rgb.z * 1.2578811f);
+
+    return xyz_out;
+}
+
+
+//Gamut Matrices - DaVinci Wide Gamut
+__DEVICE__ float3 xyz_to_dwg (float3 rgb) {
+
+    float3 rgb_out;
+
+    rgb_out.x = (rgb.x * 1.516672042024044f) + (rgb.y * -0.281478047878969f) + (rgb.z * -0.146963633236778f);
+    rgb_out.y = (rgb.x * -0.464917101233276f) + (rgb.y * 1.251423775681712f) + (rgb.z * 0.174884608865091f);
+    rgb_out.z = (rgb.x * 0.064849047067160f) + (rgb.y * 0.109139343710570f) + (rgb.z * 0.761414621549879f);
+
+    return rgb_out;
+}
+
+
+//Linear to DaVinci Intermediate
+__DEVICE__ float3 lin_to_davinciint (float3 rgb) {
+
+    rgb.x = rgb.x <= 0.00262409f ? rgb.x * 10.44426855f : (_log2f(rgb.x + 0.0075f) + 7.0f) * 0.07329248f;
+    rgb.y = rgb.y <= 0.00262409f ? rgb.y * 10.44426855f : (_log2f(rgb.y + 0.0075f) + 7.0f) * 0.07329248f;
+    rgb.z = rgb.z <= 0.00262409f ? rgb.z * 10.44426855f : (_log2f(rgb.z + 0.0075f) + 7.0f) * 0.07329248f;
+
+    return rgb;
+}
+
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B) {
+
+    float3 rgb_in = {p_R, p_G, p_B};
+
+    float3 rgb_op1 = osdlog8p413_to_lin(rgb_in);
+    float3 rgb_op2 = osdwg_op8_to_xyz(rgb_op1);
+    float3 rgb_op3 = xyz_to_dwg(rgb_op2);
+    float3 rgb_out = lin_to_davinciint(rgb_op3);
+
+    return rgb_out;
+}
