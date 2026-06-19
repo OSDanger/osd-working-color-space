@@ -1,6 +1,6 @@
 # OSD Working Color Space - White Paper
 
-Date : 13rd January 2026
+Date : 2026-06-19
 
 ## Intro
 **OSD Working Color Space**, also known as **OSDwcs**, is a scene-referred working color space designed to facilitate the use of **legacy color grading tools** within a modern color-managed workflow.
@@ -16,11 +16,6 @@ A defining characteristic of OSD Log8P413 is the alignment of **eight printer-li
 
 OSD Log8P413 is intended for internal processing and is not designed as a camera capture encoding or a delivery format.
 
-
-<div align="center">
-  <img src="./images/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
-</div>
-
 ___
 
 ### Curve Characteristics
@@ -30,6 +25,10 @@ OSD Log8P413 utilizes a piecewise function to ensure numerical stability for nea
 The design philosophy prioritizes a pure logarithmic response across the widest usable range. Consequently, the transition from the logarithmic curve to the linear toe occurs at a break point positioned substantially deeper in the shadows than in typical log encodings.
 
 This extended logarithmic linearity ensures a photometric exposure response deep into the low end, restricting the linear segment—and potential density deviations—exclusively to the extreme noise floor.
+
+<div align="center">
+  <img src="./images/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
+</div>
 
 
 ___
@@ -115,11 +114,9 @@ OSDwg is explicitly optimized to fully encompass key production camera gamuts, i
 All chromaticity values are defined using the **CIE 1931 2 Degree Standard Observer**.
 
 
-
-
-[INSERT DIAGRAM HERE]
-
-
+<div align="center">
+  <img src="./images/osd-wg_cie1931/1_OSDwg_CIE1931graph_CinemaCamera_Titled.png" alt="OSD Log8P413" width="500"/>
+</div>
 
 
 *Figure __ : OSD Wide Gamut 1931 CIE xy Chromaticity Diagram*
