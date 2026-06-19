@@ -21,9 +21,7 @@ OSD Log8P413 is intended for internal processing and is not designed as a camera
 
 [INSERT DIAGRAM HERE]
 
-
-
-*Figure __ : OSD Log8P413 encoding transfer function*
+![OSD Log8P413 encoding transfer characteristic](./docs/images/osd-log8p413/osd-log8p413_encoding-transfer-characteristic.png)
 
 ___
 
