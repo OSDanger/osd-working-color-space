@@ -27,7 +27,7 @@ The design philosophy prioritizes a pure logarithmic response across the widest 
 This extended logarithmic linearity ensures a photometric exposure response deep into the low end, restricting the linear segment—and potential density deviations—exclusively to the extreme noise floor.
 
 <div align="center">
-  <img src="osd-working-color-space/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
+  <img src="osd-working-color-space/img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
 </div>
 
 ___
