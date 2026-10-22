@@ -30,6 +30,7 @@ This extended logarithmic linearity ensures a photometric exposure response deep
   <img src="img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
 </div>
 
+![osd-log8p413_encoding-transfer-function](img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png)
 
 ___
 
