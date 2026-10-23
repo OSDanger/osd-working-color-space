@@ -13,17 +13,25 @@ It is a personal working color space, and passion project, designed around a spe
 
 Full white paper available here: [OSD Working Color Space - White Paper.md](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md)
 
+## Who it's for
+
+| You are… | Why OSDwcs |
+| --- | --- |
+| **A colorist on legacy tools** | You grade with printer lights, lift/gamma/gain and film-style offsets, and want them to land on a clean, predictable stop grid. |
+| **Working in a color-managed pipeline** | You need a scene-referred working space that plugs into DaVinci Resolve's Color Management (RCM / ACES) without fighting it. |
+| **Curious about the design** | You want a working space built around exposure first — transfer function, gamut and full rationale are in the white paper. |
+
 ## Usage
 
 Use OSDwcs as the timeline (*working*) color space while grading, and convert back out for delivery.
 
-*CAMERA NATIVE Color Space* -> OSDwcs -> Color Grading n stuff -> OUTPUT
+*Camera Native* → **OSDwcs** *(working color space — grade here)* → *Delivery color space*
 
 ### In DaVinci Resolve
 
 1. Convert camera originals to OSDwcs via a LUT or a Transform nodes - see **Conversion assets** below.
-2. (Optional)* Set the timeline color space to **DWG / ACEScct** 
-// _____ ADD IMAGE HERE !!!
+2. *(Optional)* Set the timeline color space to **DWG / ACEScct**.
+   <!-- TODO: add a screenshot of the Color Management settings (img/readme/usage-cst.png) -->
 3. Grade. Printer lights land on a clean stop grid:
    **8 printer-light points = 1 stop**.
    Legacy log-based tools behave as expected, middle gray sits at **0.413** — near the Cineon convention they were designed around.
@@ -36,7 +44,6 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 
 
 ## Design rationale
-
 
 ### Why not DaVinci Wide Gamut Intermediate?
 - Offset breaks the exposure response: the built-in offset makes the transfer function non-linear to exposure — printer lights no longer land on a clean stop grid.
@@ -59,20 +66,22 @@ ___
 
 ___
 
+## License
+
+This repository is primarily a **documentation project**.
+
+- **White paper, specification, documentation, images & LUT data** (`*.md`, `/docs`, `/img`, `*.cube`) — [CC BY-SA 4.0][cc-by-sa]
+- **Code** (`.py`, DCTL, scripts, tooling) — [MIT][mit]
+
+[![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa] [![MIT][mit-shield]][mit]
+
+___
+
 ## Credits
 
 **OSD Working Color Space (OSDwcs)**
 Developed by Olivier Séguin-Dang
 Source: https://codeberg.org/OSDanger/osd-working-color-space
-
-## License
-
-This repository is primarily a **documentation project**.
-
-- **White paper, specification, documentation, images & LUT data** (`*.md`, `/docs`, `/images`, `*.cube`) — [CC BY-SA 4.0][cc-by-sa]
-- **Code** (`.py`, DCTL, scripts, tooling) — [MIT][mit]
-
-[![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa] [![MIT][mit-shield]][mit]
 
 [cc-by-sa]: https://creativecommons.org/licenses/by-sa/4.0/
 [cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg

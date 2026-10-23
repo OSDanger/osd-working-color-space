@@ -27,7 +27,7 @@ The design philosophy prioritizes a pure logarithmic response across the widest 
 This extended logarithmic linearity ensures a photometric exposure response deep into the low end, restricting the linear segment—and potential density deviations—exclusively to the extreme noise floor.
 
 <div align="center">
-  <img src="osd-working-color-space/img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
+  <img src="../img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
 </div>
 
 ___
@@ -116,13 +116,13 @@ All chromaticity values are defined using the **CIE 1931 2 Degree Standard Obser
 <table align="center" style="border: none;">
   <tr>
     <td style="text-align: center; border: none;">
-      <img src="./images/osd-wg_cie1931/1_OSDwg_CIE1931graph_CinemaCamera_Titled.png" width="400" />
+      <img src="../img/whitepaper/osd-wg_cie1931/1_OSDwg_CIE1931graph_CinemaCamera_Titled.png" width="400" />
     </td>
     <td style="text-align: center; border: none;">
-      <img src="./images/osd-wg_cie1931/2_OSDwg_CIE1931graph_Display_Titled.png" width="400" />
+      <img src="../img/whitepaper/osd-wg_cie1931/2_OSDwg_CIE1931graph_Display_Titled.png" width="400" />
     </td>
     <td style="text-align: center; border: none;">
-      <img src="./images/osd-wg_cie1931/3_OSDwg_CIE1931graph_WorkingSpace_Titled.png" width="400" />
+      <img src="../img/whitepaper/osd-wg_cie1931/3_OSDwg_CIE1931graph_WorkingSpace_Titled.png" width="400" />
     </td>
   </tr>
 </table>
@@ -195,3 +195,12 @@ The following table details the relationship between photographic stops (relativ
 |     9 |       92.16 |  0.94085924 |         962 |        3853 |
 |    10 |      184.32 |  0.99951026 |        1022 |        4093 |
 |    11 |      368.64 |  1.05816129 |        1082 |        4333 |
+
+___
+
+## License
+
+© 2026 Olivier Séguin-Dang. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+*OSD Working Color Space — https://codeberg.org/OSDanger/osd-working-color-space*
+
