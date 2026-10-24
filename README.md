@@ -4,35 +4,28 @@
 <img src="img/readme/osdwcs-logo01-banner01.png" alt="OSDwcs" width="100%">
 
 # OSD Working Color Space
+___
 
-**A scene-referred working color space built around printer lights.**<br>
+**A scene-referred working color space built for legacy color grading tools.**<br>
 Eight printer-light points to the stop · middle gray at 0.413 · legacy tools on a color-managed pipeline.
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa] [![MIT][mit-shield]][mit]
 
-[**White paper**](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) · [**OSD Transform DCTLs**](https://codeberg.org/OSDanger/shared-dctl) · [**Source**](https://codeberg.org/OSDanger/osd-working-color-space)
+[**OSDwcs White paper**](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) · [**Technical LUTs and DCTLs**](luts/dctls) · [**More creative DCTLs and tools**](https://codeberg.org/OSDanger/shared-dctl)
 
 </div>
 
 > [!NOTE]
-> **This is a personal working color space, and a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACES or any other industry reference. It is published in case it is useful to someone else.
+> **This is a personal working color space, and a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACES or any other industry reference. It is published in case it is useful to someone else. Feel free to try it out!
 
 > [!IMPORTANT]
-> **OSDwcs is a working space, not a delivery format.** It is meant to sit between your camera originals and your delivery transform — do not render or export it as a final look.
+> **OSDwcs is a working space, not a delivery format.** It sits between your camera originals and your delivery transform: grade inside it, then convert out. Do not render or export it as a final look.
 
 ## TL;DR
 
-- **What** — a scene-referred working color space made of two parts: **OSD Log8P413**, a log transfer function, and **OSD Wide Gamut**, a working gamut.
-- **Why** — so that legacy grading tools (printer lights, lift/gamma/gain, film-style offsets) behave predictably inside a modern, color-managed pipeline.
-- **How** — transform your camera color space to OSDwcs, grade, then convert back out for delivery.
-
-## Who it's for
-
-| You are… | Your problem | What OSDwcs gives you |
-|---|---|---|
-| **Colorist on legacy tools** | Your working space makes printer lights land off the stop grid, and the built-in offset fights your lift/gamma/gain. | **8 printer-light points on exactly 1 stop**, with middle gray at **0.413** — near the Cineon convention those tools were designed around. |
-| **Working in RCM / ACES** | ACEScct's toe is too aggressive under extreme lift, AP1 is too narrow and needs a CAT. | A **pure-log response with a deep, gentle toe**, in a gamut wide enough for standard production without an extra transform chain. |
-| **Curious about the color science** | Most working spaces are a black box. | A **fully documented** spec: transfer function, gamut, and the reasoning behind every choice, in a white paper you can read and check. |
+- **What** — a scene-referred working color space built to live inside your color grading software.
+- **Why** — so that legacy grading tools (printer lights, lift/gamma/gain/offset) behave predictably inside a modern, color-managed pipeline.
+- **How** — in your color grading platform, transform your camera color space into OSDwcs, grade, then convert back out into a display-referred color space for delivery.
 
 ## What it is
 
