@@ -16,19 +16,13 @@ Eight printer-light points to the stop · middle gray at 0.413 · legacy tools o
 </div>
 
 > [!NOTE]
-> **This is a personal working color space, and a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACES or any other industry reference. It is published in case it is useful to someone else — feel free to try it out.
+> **This is a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACES or any other industry reference. I publish it in case it is useful to someone else — feel free to try it out.
 >
-> It is a **working space, not a final look**: grade inside it, then convert out. It is also **not an intermediate format** — rendering out OSDwcs-encoded images remains untested, and the ARRI ALEXA 35 at high EI is out of scope, since scene highlights can pass the ceiling at **+10.008 stops** above middle gray.
-
-## TL;DR
-
-- **What** — a scene-referred working color space built to live inside your color grading software.
-- **Why** — so that legacy grading tools (printer lights, lift/gamma/gain/offset) behave predictably inside a modern, color-managed pipeline.
-- **How** — in your color grading platform, transform your camera color space into OSDwcs, grade, then convert back out into a display-referred color space for delivery.
+> It is a working space: grade inside it, then convert back out. It is not meant as a final look, and it is not an intermediate format either — see **[Still to explore](#still-to-explore)**.
 
 ## What it is
 
-Two components, one goal: predictable exposure behaviour with legacy-style controls.
+Two components, one goal: legacy grading tools (printer lights, lift/gamma/gain/offset) that behave predictably inside a modern, color-managed pipeline.
 
 | Component | What it does |
 |---|---|
@@ -83,6 +77,14 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 
 ### Why not ACEScc?
 - No toe at all: nothing smooths the blacks under extreme adjustment, the opposite failure of ACEScct.
+
+## Still to explore
+
+Things I have not settled yet, or have not tested.
+
+- **OSDwcs as an intermediate format** — handing out OSDwcs-encoded images to someone else, the way ACES2065-1 or a camera log such as LogC3 / LogC4 is used. I have never formally tried it, so I would not assume it works before it has been tested.
+- **High-EI footage through a clipping format** — the ARRI ALEXA 35 at a high exposure index can push scene highlights above 1.0. Any format that clips at 1.0, ProRes for instance, will cut them. Untested so far with linear EXR.
+- **OCIO** — a config should be possible, but nothing has been written yet.
 
 ## Documentation
 
