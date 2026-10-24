@@ -16,14 +16,9 @@ Eight printer-light points to the stop · middle gray at 0.413 · legacy tools o
 </div>
 
 > [!NOTE]
-> **This is a personal working color space, and a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACES or any other industry reference. It is published in case it is useful to someone else. Feel free to try it out!
-
-> [!IMPORTANT]
-> **OSDwcs is a working space, not a final look.** It sits between your camera originals and your delivery transform: grade inside it, then convert out. It is not a creative render of a project, and it is not designed to be delivered as one.
-
-> [!WARNING]
-> **Using OSDwcs as an *intermediate* format is untested.** Something I have never formally tried: handing OSDwcs-encoded images to someone else, the way you would with ACES2065-1 or a camera log such as LogC3 / LogC4. It may work, but it was not designed for that, and it needs testing before anyone relies on it.
-> One exception I am sure of: **not for the ARRI ALEXA 35 at high EI.** OSDwcs reaches unity at **+10.008 stops** above middle gray, and filming at a high exposure index can push scene highlights past that ceiling — precisely where an intermediate format has no headroom to spare.
+> **This is a personal working color space, and a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACES or any other industry reference. It is published in case it is useful to someone else — feel free to try it out.
+>
+> It is a **working space, not a final look**: grade inside it, then convert out. It is also **not an intermediate format** — rendering out OSDwcs-encoded images remains untested, and the ARRI ALEXA 35 at high EI is out of scope, since scene highlights can pass the ceiling at **+10.008 stops** above middle gray.
 
 ## TL;DR
 
