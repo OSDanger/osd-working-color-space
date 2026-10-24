@@ -18,7 +18,7 @@ Eight printer-light points to the stop · middle gray at 0.413 · legacy tools o
 > [!NOTE]
 > **This is a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACEScct or any other industry reference. I publish it in case it is useful to someone else. Feel free to try it out.
 >
-> It is a working space: grade inside it, then convert back out. It is not meant as an intermediate format. See **[Still to explore](#still-to-explore)**.
+> It is a working space: grade inside it, then convert back out. It is not an intermediate format. Handing OSDwcs-encoded images to someone else means a bounded container, and a bounded container clips past unity. A linear EXR handoff is a different question, and one I have not looked at. See **[Still to explore](#still-to-explore)**.
 
 ## What it is
 
@@ -66,10 +66,26 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 
 These are my personal preferences, not a critique.
 
+### What I was aiming for
+
+The targets I set when the space was first designed, and where they landed. Each one is expanded in the [design notes](docs/OSD%20Working%20Color%20Space%20-%20Design%20Notes.md).
+
+| Target | Outcome |
+| --- | --- |
+| Linear exposure response with printer lights and offset | Met |
+| One stop equal to a round number of printer-light points | Met, at exactly 8 |
+| A whole number of code values per stop | Met, 60 in 10-bit |
+| An exposure response more linear than ACEScct | Met |
+| Around 17 to 18 stops of total range | Partly, 15 stops in the log section |
+| Middle gray at 0.435 | Close, 0.413 |
+
+For the gamut: D65 white, and full containment of ARRI Wide Gamut 3 and 4, Sony S-Gamut3.Cine, ACES AP1, Rec.2020, Rec.709 and P3. Memory colours and high-chroma sources like neon were the point of the design, but I never assessed them formally. Skintones do not lean yellow the way ACES AP1 does, and real-world grades have held up.
+
 ### Why not DaVinci Wide Gamut Intermediate?
 
-- Offset breaks the exposure response. The built-in offset makes the transfer function non-linear to exposure, so image contrast is always affected by the adjustment.
-- Middle gray sits too low for my taste. DWG puts it at ~0.336, well under the ~0.435 the Cineon convention uses, which is what legacy tools and my habits expect.
+- Offset breaks the exposure response. A stop costs a different number of code values depending on where you are, about 72 at middle gray and 75 in the highlights, so a fixed offset never lands on a clean grid: one printer-light point is 1/9.6 stop at middle gray and 1/10 stop at the top. OSDwcs is 60 code values and 8 points per stop, everywhere.
+- Headroom above middle gray runs out earlier. DWG reaches the top of its encoding at +9.12 stops, against +10.01 for OSDwcs. DWG does go deeper in the shadows, so the two are close in total log range; what differs is where that range sits, and the tools I use live above middle gray.
+- Middle gray sits too low for my taste. DWG puts it at 0.336 (code 344), well under the ~0.435 the Cineon convention uses, which is what legacy tools and my habits expect.
 
 ### Why not ACEScct?
 
@@ -84,13 +100,13 @@ These are my personal preferences, not a critique.
 
 ## Still to explore
 
-- **OSDwcs as an intermediate format.** Handing out OSDwcs-encoded images to someone else, the way ACES2065-1 or a camera log such as LogC3 / LogC4 is used. I have never formally tried it, so I would not assume it works before it has been tested.
+- **OSDwcs as an intermediate format.** Handing OSDwcs-encoded images to someone else, the way ACES2065-1 or a camera log such as LogC3 / LogC4 is used. Written to a bounded container like ProRes, everything past unity clips. A linear EXR handoff, with the log converted back to linear, may behave differently. I have not tried either.
 - **High-EI footage through a clipping format.** The ARRI ALEXA 35 at a high exposure index can push scene highlights above 1.0. Any format that clips at 1.0, ProRes for instance, will cut them. I have not tested this with linear EXR yet.
 - **OCIO.** A config should be possible, but nothing has been written yet.
 
 ## Documentation
 
-The [white paper](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) has the full specification. The [shared-dctl](https://codeberg.org/OSDanger/shared-dctl) repository holds the DCTL collection, including OSD Transform v2.5.
+The [white paper](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) has the full specification, and the [design notes](docs/OSD%20Working%20Color%20Space%20-%20Design%20Notes.md) record what I set out to achieve and how OSDwcs measures against the working spaces I did not use. The [shared-dctl](https://codeberg.org/OSDanger/shared-dctl) repository holds the DCTL collection, including OSD Transform v2.5. Earlier drafts are kept in [`docs/archive`](docs/archive).
 
 ___
 
@@ -103,7 +119,7 @@ This repository is primarily a documentation project.
 
 ## Credits
 
-OSD Working Color Space (OSDwcs) was developed by Olivier Séguin-Dang, a freelance colorist in Montréal.
+OSD Working Color Space (OSDwcs) was developed by Olivier Séguin-Dang, a freelance colorist in Montréal. Work on it started in November 2024; an earlier log transfer function was explored in 2022-2023.
 Source: https://codeberg.org/OSDanger/osd-working-color-space
 
 [cc-by-sa]: https://creativecommons.org/licenses/by-sa/4.0/
