@@ -16,7 +16,7 @@ Eight printer-light points to the stop · middle gray at 0.413 · legacy tools o
 </div>
 
 > [!NOTE]
-> **This is a passion project.** It is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACEScct or any other industry reference. I publish it in case it is useful to someone else. Feel free to try it out.
+> **This is a passion project.** I use this color space daily in my work. But it is not a standard, and it does not aim to replace DaVinci Wide Gamut, ACEScct or any other industry reference. I publish it in case it is useful to someone else. Feel free to try it out.
 >
 > It is a working space: grade inside it, then convert back out. It is not an intermediate format. Handing OSDwcs-encoded images to someone else means a bounded container, and a bounded container clips past unity. A linear EXR handoff is a different question, and one I have not looked at. See **[Still to explore](#still-to-explore)**.
 
@@ -100,7 +100,7 @@ For the gamut: D65 white, and full containment of ARRI Wide Gamut 3 and 4, Sony 
 
 ## Still to explore
 
-- **OSDwcs as an intermediate format.** Handing OSDwcs-encoded images to someone else, the way ACES2065-1 or a camera log such as LogC3 / LogC4 is used. Written to a bounded container like ProRes, everything past unity clips. A linear EXR handoff, with the log converted back to linear, may behave differently. I have not tried either.
+- **OSDwcs as an intermediate format.** Rendering out OSDwcs-encoded images for someone else, the way a camera log such as LogC3 / LogC4 is used. Written to a bounded container like ProRes, everything past unity clips. A linear EXR handoff, with the log converted back to linear like ACES2065-1, will behave differently. I have not tried either.
 - **High-EI footage through a clipping format.** The ARRI ALEXA 35 at a high exposure index can push scene highlights above 1.0. Any format that clips at 1.0, ProRes for instance, will cut them. I have not tested this with linear EXR yet.
 - **OCIO.** A config should be possible, but nothing has been written yet.
 
