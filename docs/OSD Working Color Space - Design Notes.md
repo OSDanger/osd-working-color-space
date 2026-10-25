@@ -57,7 +57,7 @@ The containment claims are checked geometrically against the published primaries
 | Log section, stops above middle gray | **+10.008** | **+9.118** |
 | Log section, stops below middle gray | −5.000 | −6.100 |
 | Log section total | 15.008 stops | 15.218 stops |
-| Code values per stop | **60, constant** | 32 to 75, varies |
+| Code values per stop | **60, constant in the log segment** | 32 to 75, varies |
 | Printer-light points per stop | **8.00, constant** | 4.28 to 10.00 |
 | Linear toe occupies | codes 36 to 122 | codes 0 to 28 |
 | Zero light sits at | code 36 | code 0 |
@@ -85,7 +85,7 @@ This is the larger difference. DWGI's slope depends on where you are, because th
 | −4 stops | 44.99 | 6.00 |
 | −5 stops | 32.13 | 4.28 |
 
-OSDwcs is 60 code values and 8 printer-light points per stop at every level, by construction. That is what target 1 and target 2 buy together, and it is the reason printer lights behave like a calibrated density scale rather than an approximation.
+OSDwcs is 60 code values and 8 printer-light points per stop at every level of its log segment, by construction. Below the break the linear toe takes over and the step halves with each further stop: 30 code values at −6, 15 at −7, 7.5 at −8. That is what target 1 and target 2 buy together, and it is the reason printer lights behave like a calibrated density scale rather than an approximation.
 
 Over the log section DWGI's slope varies by a factor of about 2.3, from 75 code values per stop at the top to 32 at 5 stops down.
 

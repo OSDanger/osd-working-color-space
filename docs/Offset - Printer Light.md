@@ -1,0 +1,73 @@
+# Offset and Printer Light
+
+How DaVinci Resolve's printer-light step is sized, and how OSD Log8P413 is built around it.
+
+Date: 2026-10-24
+
+---
+
+## The step size
+
+One printer-light point moves the 10-bit signal by **7.5 code values**, out of a full-range maximum of 1023.
+
+$$1023 / 7.5 = 136.4$$
+
+The full range therefore holds about 136.4 printer-light points, and one point is
+
+$$1 / 136.4 = 0.007331378299\ldots$$
+
+of the normalised $[0,1]$ range.
+
+This figure is a measurement taken in DaVinci Resolve, not a published specification. It is reproduced by moving the control one point and reading the change in code values.
+
+---
+
+## Relation to the film convention
+
+The classical film statement is that one printer light is **1/12 of a stop**. That is 12 points to the stop, which implies the encoding it was measured against spent about
+
+$$12 \times 7.5 = 90$$
+
+code values per stop in 10-bit.
+
+OSD Log8P413 instead sets the photographic stop to **8** printer-light points. With the step fixed at 7.5 code values, one stop is therefore
+
+$$8 \times 7.5 = 60$$
+
+code values, against 90 for the twelve-point reference.
+
+Per code value, OSD Log8P413 consequently resolves exposure more coarsely: one code value is 1/60 of a stop against 1/90. That is the price of the dynamic range. Spending 60 code values per stop is what fits more stops into the same 1023 — the logarithmic segment covers 15.01 stops, 10.01 above middle gray and 5.00 below.
+
+---
+
+## What this gives
+
+| Exposure change | Printer lights | ΔCV (10-bit) | Δ normalised |
+| --- | --- | --- | --- |
+| 1/8 stop | 1 | 7.5 | 0.00733138 |
+| 1 stop | 8 | 60 | 0.05865103 |
+
+**Confirmation.** Middle gray sits at 0.413, which is scene linear 0.18. Moving the printer light eight points should take it to 0.36 exactly, one stop. If it does not, the step size above is wrong.
+
+The step behaves as a fixed increment of the encoded signal rather than of exposure. That is what makes both statements true at once: the same step is 1/12 of a stop against a 90-code-per-stop encoding, and 1/8 of a stop against a 60-code-per-stop encoding. The eight-point check above tests this reading.
+
+---
+
+## Notes on the logarithmic scales
+
+With a linear signal $x$, multiplying by 2 is one stop.
+
+In base 10,
+
+$$\log_{10}(x) + 0.30103 = \text{one stop}$$
+
+In base 2,
+
+$$\log_2(x) + 1 = \text{one stop}$$
+
+---
+
+## Reference
+
+- Printer lights in DaVinci Resolve — Blackmagic Design forum thread: <https://forum.blackmagicdesign.com/viewtopic.php?f=21&t=33337>
+- Transfer functions, constants, and the printer-light step recomputed from them: [`derivations/log8p413_reference-calc_v1_261024-1752.py`](../derivations/log8p413_reference-calc_v1_261024-1752.py)

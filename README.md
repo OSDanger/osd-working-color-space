@@ -11,7 +11,7 @@ Eight printer-light points to the stop · middle gray at 0.413 · legacy tools o
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa] [![MIT][mit-shield]][mit]
 
-[**OSDwcs White paper**](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) · [**Technical LUTs and DCTLs**](luts/dctls) · [**More creative DCTLs and tools**](https://codeberg.org/OSDanger/shared-dctl)
+[**OSDwcs White paper**](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) · [**Technical LUTs and DCTLs**](tools/dctls) · [**More creative DCTLs and tools**](https://codeberg.org/OSDanger/shared-dctl)
 
 </div>
 
@@ -26,7 +26,7 @@ Two components, one goal: legacy grading tools (lift/gamma/gain/offset, printer 
 
 | Component | What it does |
 |---|---|
-| **OSD Log8P413** | A logarithmic transfer function where the Offset control tracks real photometric exposure, and **eight printer-light points correspond exactly to one stop** of exposure. Its log segment extends unusually deep into the shadows. The linear toe only kicks in at the noise floor, to smooth out the black point. |
+| **OSD Log8P413** | A logarithmic transfer function where the Offset control tracks real photometric exposure, and **eight printer-light points correspond exactly to one stop** of exposure. The step is a constant 60 code values per stop, down to −5 stops under middle gray; the linear toe only kicks in at the noise floor, to smooth out the black point. |
 | **OSD Wide Gamut** | A working color gamut sized to encompass industry-standard production gamuts (like ARRI Wide Gamut 3/4, Sony SGamut3.cine) without carrying excessive volume, so there's no gamut clipping. |
 
 <img src="img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413 encoding transfer function" width="500">
@@ -57,7 +57,7 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 
 ### Conversion assets
 
-- **IDT DCTLs**: input device transforms, one color space to the other, in [`luts/dctls`](luts/dctls).
+- **IDT DCTLs**: input device transforms, one color space to the other, in [`tools/dctls`](tools/dctls).
 - **OSD Transform DCTLs**: work like the Color Space Transform OFX in Resolve, in [shared-dctl](https://codeberg.org/OSDanger/shared-dctl).
 
 ---
@@ -83,7 +83,7 @@ For the gamut: D65 white, and full containment of ARRI Wide Gamut 3 and 4, Sony 
 
 ### Why not DaVinci Wide Gamut Intermediate?
 
-- Offset breaks the exposure response. A stop costs a different number of code values depending on where you are, about 72 at middle gray and 75 in the highlights, so a fixed offset never lands on a clean grid: one printer-light point is 1/9.6 stop at middle gray and 1/10 stop at the top. OSDwcs is 60 code values and 8 points per stop, everywhere.
+- Offset breaks the exposure response. A stop costs a different number of code values depending on where you are, about 72 at middle gray and 75 in the highlights, so a fixed offset never lands on a clean grid: one printer-light point is 1/9.6 stop at middle gray and 1/10 stop at the top. OSDwcs is 60 code values and 8 points per stop, everywhere in its log segment, down to −5 stops under middle gray; below the break the linear toe halves the step with each stop.
 - Headroom above middle gray runs out earlier. DWG reaches the top of its encoding at +9.12 stops, against +10.01 for OSDwcs. DWG does go deeper in the shadows, so the two are close in total log range; what differs is where that range sits, and the tools I use live above middle gray.
 - Middle gray sits too low for my taste. DWG puts it at 0.336 (code 344), well under the ~0.435 the Cineon convention uses, which is what legacy tools and my habits expect.
 
@@ -107,6 +107,20 @@ For the gamut: D65 white, and full containment of ARRI Wide Gamut 3 and 4, Sony 
 ## Documentation
 
 The [white paper](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) has the full specification, and the [design notes](docs/OSD%20Working%20Color%20Space%20-%20Design%20Notes.md) record what I set out to achieve and how OSDwcs measures against the working spaces I did not use. The [shared-dctl](https://codeberg.org/OSDanger/shared-dctl) repository holds the DCTL collection, including OSD Transform v2.5. Earlier drafts are kept in [`docs/archive`](docs/archive).
+
+### Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `tools/dctls/` | The DCTLs you load in DaVinci Resolve. |
+| `tools/luts/` | LUTs, same idea. |
+| `tools/ocio/` | OCIO configs, same idea. |
+| `docs/` | The white paper, the design notes, and the reference notes. |
+| `derivations/` | Python. The arithmetic behind every constant, and the verification script for every published figure. |
+| `plots/` | Python. Generates the figures used in `docs/` and `img/`. |
+| `img/` | The figures themselves. |
+
+`tools/` holds everything DaVinci Resolve loads. The Python under `derivations/` and `plots/` is calculation and plotting code, not grading tooling.
 
 ___
 

@@ -22,7 +22,8 @@ ___
 
 OSD Log8P413 utilizes a piecewise function to ensure numerical stability for near-zero and negative values.
 
-The design philosophy prioritizes a pure logarithmic response across the widest usable range. Consequently, the transition from the logarithmic curve to the linear toe occurs at a break point positioned substantially deeper in the shadows than in typical log encodings.
+<!-- TODO(OSD): to verify. Rewritten 2026-10-24. The sentence it replaces -- "a break point positioned substantially deeper in the shadows than in typical log encodings" -- contradicted the design notes, which record DWGI going deeper (-6.10 stops against -5.00). The replacement states what OSDwcs actually has: a constant 60 code values per stop through the log segment. Check the wording and the figures before publishing. -->
+The design philosophy prioritizes a pure logarithmic response across the widest usable range. The transition from the logarithmic curve to the linear toe is placed at the noise floor, and the log segment holds its full 60 code values per stop down to that point. Below the threshold the toe takes over, halving its step with each additional stop.
 
 This extended logarithmic linearity ensures a photometric exposure response deep into the low end, restricting the linear segment—and potential density deviations—exclusively to the extreme noise floor.
 
@@ -79,7 +80,7 @@ ___
 
 ### Exposure and Printer-Light Quantization
 
-OSD Log8P413 is designed to align with the DaVinci Resolve's printer-light step size, where one printer-light point equates to **7.5 code values** in a 10-bit representation.
+OSD Log8P413 is designed to align with the printer-light step size of DaVinci Resolve, where one printer-light point equates to **7.5 code values** in a 10-bit representation. That step is the base of the curve. The measurement is in [Offset and Printer Light](Offset%20-%20Printer%20Light.md).
 
 To balance adjustment precision with dynamic range, the curve is defined such that **eight printer-light points equal one photographic stop**.
 
@@ -174,10 +175,15 @@ ___
 
 The following table details the relationship between photographic stops (relative to Middle Gray), Scene Linear values, Normalized OSD Log8P413 values, and their integer representations in 10-bit (0–1023) and 12-bit (0–4094) full ranges. Integer values are rounded to the nearest whole number.
 
+The 60 code values per stop step applies inside the logarithmic segment, which reaches from −5 stops under middle gray up through encoded unity and past it. Below −5 the curve is the linear toe, and its step halves with each further stop: 30 code values per stop at −6, 15 at −7, 7.5 at −8.
+
 
 | Stops | Scene Linear | OSD Log8P413 | 10-bit Full | 12-bit Full |
 | ----: | ----------: | ----------: | ----------: | ----------: |
 | Black |           0 |  0.03512932 |          36 |         144 |
+|    -8 | 0.000703125 |  0.04570627 |          47 |         187 |
+|    -7 |  0.00140625 |  0.05628321 |          58 |         230 |
+|    -6 |   0.0028125 |  0.07743710 |          79 |         317 |
 |    -5 |    0.005625 |  0.11974487 |         122 |         490 |
 |    -4 |     0.01125 |  0.17839589 |         182 |         731 |
 |    -3 |      0.0225 |  0.23704692 |         242 |         971 |
