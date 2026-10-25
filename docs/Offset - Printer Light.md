@@ -3,12 +3,13 @@
 How DaVinci Resolve's printer-light step is sized, and how OSD Log8P413 is built around it.
 
 Date: 2026-10-24
+<!-- Écrire que les premiers calcules de la constante du 7.5cv per printer light à été fait le 7 décembre 2026 ?  -->
 
 ---
 
 ## The step size
 
-One printer-light point moves the 10-bit signal by **7.5 code values**, out of a full-range maximum of 1023.
+One printer-light point in DaVinci Resolve moves the 10-bit signal by **7.5 code values**, out of a full-range maximum of 1023.
 
 $$1023 / 7.5 = 136.4$$
 
@@ -29,6 +30,8 @@ The classical film statement is that one printer light is **1/12 of a stop**. Th
 $$12 \times 7.5 = 90$$
 
 code values per stop in 10-bit.
+
+<!-- voir dans la documentation officiel du cineon log de kodak si la pension the 90cv se trouve et en faire référence à la source -->
 
 OSD Log8P413 instead sets the photographic stop to **8** printer-light points. With the step fixed at 7.5 code values, one stop is therefore
 

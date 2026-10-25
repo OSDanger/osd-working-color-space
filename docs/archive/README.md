@@ -1,6 +1,8 @@
 # Archive
 
-Superseded drafts, kept for reference. Nothing here is current, and nothing here should be read as a specification.
+Archived documents and drafts kept for reference. Do not read these as current specifications.
+
+
 
 | File | Date | What it is |
 | --- | --- | --- |
