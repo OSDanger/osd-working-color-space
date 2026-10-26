@@ -1,12 +1,23 @@
-/*    
-    OSD Input Device Transform
+/*
+MIT License
 
-    by Olivier Seguin-Dang
+Copyright (c) 2026  OLIVIER SEGUIN-DANG
 
-    v1.1 - 2025-09-01
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
-//OSD Log8P413 to Linear
+/*
+    OSD Input Device Transform
+    by Olivier Seguin-Dang
+
+    v1.0.5 - 2026-10-25
+*/
+
+// Transfer Function - OSD Log8P413 to Linear
 __DEVICE__ float3 osdlog8p413_to_lin (float3 rgb) {
 
     rgb.x = rgb.x >= 0.119744868035f ? _powf(2.f,((rgb.x - 0.413f) / 0.058651026393f)) * 0.18f : (((rgb.x - 0.119744868035f) / 15.042763541364f) + 0.005625f);
@@ -17,9 +28,9 @@ __DEVICE__ float3 osdlog8p413_to_lin (float3 rgb) {
 }
 
 
-//Gamut Matrices - OSDwg_op8 (Custom Gamut - D65)
-__DEVICE__ float3 osdwg_op8_to_xyz (float3 rgb) {
-    
+// Gamut Matrices - OSD Wide Gamut (op8)
+__DEVICE__ float3 osdwg_to_xyz (float3 rgb) {
+
     float3 xyz_out;
 
     xyz_out.x = (rgb.x * 0.7153732f) + (rgb.y * 0.1395076f) + (rgb.z * 0.0955752f);
@@ -30,7 +41,7 @@ __DEVICE__ float3 osdwg_op8_to_xyz (float3 rgb) {
 }
 
 
-//Gamut Matrices - DaVinci Wide Gamut
+// Gamut Matrices - DaVinci Wide Gamut
 __DEVICE__ float3 xyz_to_dwg (float3 rgb) {
 
     float3 rgb_out;
@@ -43,7 +54,7 @@ __DEVICE__ float3 xyz_to_dwg (float3 rgb) {
 }
 
 
-//Linear to DaVinci Intermediate
+// Transfer Function - Linear to DaVinci Intermediate
 __DEVICE__ float3 lin_to_davinciint (float3 rgb) {
 
     rgb.x = rgb.x <= 0.00262409f ? rgb.x * 10.44426855f : (_log2f(rgb.x + 0.0075f) + 7.0f) * 0.07329248f;
@@ -54,14 +65,14 @@ __DEVICE__ float3 lin_to_davinciint (float3 rgb) {
 }
 
 
-__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B) {
+__DEVICE__ float3 transform (int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B) {
 
     float3 rgb_in = {p_R, p_G, p_B};
 
-    float3 rgb_op1 = osdlog8p413_to_lin(rgb_in);
-    float3 rgb_op2 = osdwg_op8_to_xyz(rgb_op1);
-    float3 rgb_op3 = xyz_to_dwg(rgb_op2);
-    float3 rgb_out = lin_to_davinciint(rgb_op3);
+    float3 rgb_stage1 = osdlog8p413_to_lin(rgb_in);
+    float3 rgb_stage2 = osdwg_to_xyz(rgb_stage1);
+    float3 rgb_stage3 = xyz_to_dwg(rgb_stage2);
+    float3 rgb_out = lin_to_davinciint(rgb_stage3);
 
     return rgb_out;
 }

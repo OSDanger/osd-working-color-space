@@ -1,0 +1,78 @@
+/*
+MIT License
+
+Copyright (c) 2026  OLIVIER SEGUIN-DANG
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
+/*
+    OSD Input Device Transform
+    by Olivier Seguin-Dang
+
+    v1.0.5 - 2026-10-25
+*/
+
+// Transfer Function - BMD Film Gen 5 to Linear
+__DEVICE__ float3 bmdfilmgen5_to_lin (float3 rgb) {
+
+    rgb.x = rgb.x < 0.1338837831f ? (rgb.x - 0.09246575342465753f) / 8.283605932402494f : _expf((rgb.x - 0.5300133392291939f) / 0.08692876065491224f) - 0.005494072432257808f;
+    rgb.y = rgb.y < 0.1338837831f ? (rgb.y - 0.09246575342465753f) / 8.283605932402494f : _expf((rgb.y - 0.5300133392291939f) / 0.08692876065491224f) - 0.005494072432257808f;
+    rgb.z = rgb.z < 0.1338837831f ? (rgb.z - 0.09246575342465753f) / 8.283605932402494f : _expf((rgb.z - 0.5300133392291939f) / 0.08692876065491224f) - 0.005494072432257808f;
+
+    return rgb;
+}
+
+
+// Gamut Matrices - BMD Wide Gamut Gen 4/5
+__DEVICE__ float3 bmdwidegamutgen5_to_xyz (float3 rgb) {
+
+    float3 xyz_out;
+
+    xyz_out.x = (rgb.x * 0.606530372213146f) + (rgb.y * 0.220408095337598f) + (rgb.z * 0.123479000458369f);
+    xyz_out.y = (rgb.x * 0.267989407072974f) + (rgb.y * 0.832730878622349f) + (rgb.z * -0.100720285695323f);
+    xyz_out.z = (rgb.x * -0.029442166015310f) + (rgb.y * -0.086610606966301f) + (rgb.z * 1.204860764442602f);
+
+    return xyz_out;
+}
+
+
+// Gamut Matrices - OSD Wide Gamut (op8)
+__DEVICE__ float3 xyz_to_osdwg (float3 xyz) {
+
+    float3 rgb_out;
+
+    rgb_out.x = (xyz.x * 1.4674425f) + (xyz.y * -0.2436571f) + (xyz.z * -0.1387275f);
+    rgb_out.y = (xyz.x * -0.4305195f) + (xyz.y * 1.2245318f) + (xyz.z * 0.1695576f);
+    rgb_out.z = (xyz.x * 0.1076823f) + (xyz.y * 0.0363515f) + (xyz.z * 0.7908683f);
+
+    return rgb_out;
+}
+
+
+// Transfer Function - Linear to OSD Log8P413
+__DEVICE__ float3 lin_to_osdlog8p413 (float3 rgb) {
+
+    rgb.x = rgb.x >= 0.005625f ? (_log2f(_fmaxf((rgb.x / 0.18f), 1e-10f)) * 0.058651026393f + 0.413f) : (15.042763541364f * (rgb.x - 0.005625f) + 0.119744868035f);
+    rgb.y = rgb.y >= 0.005625f ? (_log2f(_fmaxf((rgb.y / 0.18f), 1e-10f)) * 0.058651026393f + 0.413f) : (15.042763541364f * (rgb.y - 0.005625f) + 0.119744868035f);
+    rgb.z = rgb.z >= 0.005625f ? (_log2f(_fmaxf((rgb.z / 0.18f), 1e-10f)) * 0.058651026393f + 0.413f) : (15.042763541364f * (rgb.z - 0.005625f) + 0.119744868035f);
+
+    return rgb;
+}
+
+
+__DEVICE__ float3 transform (int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B) {
+
+    float3 rgb_in = {p_R, p_G, p_B};
+
+    float3 rgb_stage1 = bmdfilmgen5_to_lin(rgb_in);
+    float3 rgb_stage2 = bmdwidegamutgen5_to_xyz(rgb_stage1);
+    float3 rgb_stage3 = xyz_to_osdwg(rgb_stage2);
+    float3 rgb_out = lin_to_osdlog8p413(rgb_stage3);
+
+    return rgb_out;
+}

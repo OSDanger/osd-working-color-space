@@ -1,0 +1,94 @@
+/*
+MIT License
+
+Copyright (c) 2026  OLIVIER SEGUIN-DANG
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
+/*
+    OSD Input Device Transform
+    by Olivier Seguin-Dang
+
+    v1.0.5 - 2026-10-25
+*/
+
+/*
+
+
+//Gamut Matrices - ACES AP0
+__DEVICE__ float3 aces_ap0_to_xyz (float3 rgb) {
+
+    float3 xyz_out;
+
+    xyz_out.x = (rgb.x * 0.9525523959f) + (rgb.y * 0.0000000000f) + (rgb.z * 0.0000936786f);
+    xyz_out.y = (rgb.x * 0.3439664498f) + (rgb.y * 0.7281660966f) + (rgb.z * -0.0721325464f);
+    xyz_out.z = (rgb.x * 0.0000000000f) + (rgb.y * 0.0000000000f) + (rgb.z * 1.0088251844f);
+
+
+    return xyz_out;
+}
+
+// Gamut Matrices - OSDwg (Custom Gamut - D65)
+__DEVICE__ float3 xyz_to_osdwg (float3 xyz) {
+
+    float3 rgb_out;
+
+    rgb_out.x = (xyz.x * 1.4674425f) + (xyz.y * -0.2436571f) + (xyz.z * -0.1387275f);
+    rgb_out.y = (xyz.x * -0.4305195f) + (xyz.y * 1.2245318f) + (xyz.z * 0.1695576f);
+    rgb_out.z = (xyz.x * 0.1076823f) + (xyz.y * 0.0363515f) + (xyz.z * 0.7908683f);
+
+    return rgb_out;
+}
+
+//CAT Matrix - ACES White to D65
+__DEVICE__ float3 cat_aceswhite_to_d65_cat02 (float3 xyz) {
+
+float3 xyz_out;
+
+xyz_out.x = (xyz.x * 0.988232547121814f) + (xyz.y * -0.007885454399866f) + (xyz.z * 0.016757635451624f);
+xyz_out.y = (xyz.x * -0.005693191933412f) + (xyz.y * 0.998692339829500f) + (xyz.z * 0.006672372202885f);
+xyz_out.z = (xyz.x * 0.000353273142342f) + (xyz.y * 0.001123976868809f) + (xyz.z * 1.078082948848873f);
+
+return xyz_out;
+}
+*/
+
+
+// Precomputed Matrix - ACES2065-1 to OSD Wide Gamut (CAT02)
+__DEVICE__ float3 aces20651_to_osdwg_cat02 (float3 rgb) {
+
+    float3 rgb_out;
+
+    rgb_out.x = (rgb.x * 1.294907724240399f) + (rgb.y * -0.185730309274160f) + (rgb.z * -0.109177352459769f);
+    rgb_out.y = (rgb.x * 0.010030042425158f) + (rgb.y * 0.893107331178256f) + (rgb.z * 0.096862634429602f);
+    rgb_out.z = (rgb.x * 0.113936042605990f) + (rgb.y * 0.026464292690239f) + (rgb.z * 0.859599696956556f);
+
+    return rgb_out;
+}
+
+
+// Transfer Function - Linear to OSD Log8P413
+__DEVICE__ float3 lin_to_osdlog8p413 (float3 rgb) {
+
+    rgb.x = rgb.x >= 0.005625f ? (_log2f(_fmaxf((rgb.x / 0.18f), 1e-10f)) * 0.058651026393f + 0.413f) : (15.042763541364f * (rgb.x - 0.005625f) + 0.119744868035f);
+    rgb.y = rgb.y >= 0.005625f ? (_log2f(_fmaxf((rgb.y / 0.18f), 1e-10f)) * 0.058651026393f + 0.413f) : (15.042763541364f * (rgb.y - 0.005625f) + 0.119744868035f);
+    rgb.z = rgb.z >= 0.005625f ? (_log2f(_fmaxf((rgb.z / 0.18f), 1e-10f)) * 0.058651026393f + 0.413f) : (15.042763541364f * (rgb.z - 0.005625f) + 0.119744868035f);
+
+    return rgb;
+}
+
+
+__DEVICE__ float3 transform (int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B) {
+
+    float3 rgb_in = {p_R, p_G, p_B};
+
+    float3 rgb_stage1 = aces20651_to_osdwg_cat02(rgb_in);
+    float3 rgb_out = lin_to_osdlog8p413(rgb_stage1);
+
+    return rgb_out;
+}
