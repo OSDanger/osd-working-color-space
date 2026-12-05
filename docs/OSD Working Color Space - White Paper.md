@@ -20,7 +20,7 @@ ___
 
 ### Curve Characteristics
 
-OSD Log8P413 utilizes a piecewise function to ensure numerical stability for near-zero and negative values.
+OSD Log8P413 is piecewise, so values near zero and below stay numerically stable.
 
 The design philosophy prioritizes a pure logarithmic response across the widest usable range. The transition from the logarithmic curve to the linear toe is placed at the noise floor, and the log segment holds its full 60 code values per stop down to that point. Below the threshold the toe takes over, halving its step with each additional stop.
 

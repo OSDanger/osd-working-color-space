@@ -49,7 +49,7 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 1. Convert camera originals to OSDwcs via a LUT or a Transform node. See **Conversion assets** below.
 2. *(Optional)* Set the timeline color space to **DWG / ACEScct**.
 
-   Resolve has no way to declare a custom working space, so the timeline has to borrow an existing one. DWG is the closest wide gamut to OSDwg, and ACEScct the closest transfer function to Log8P413. Tools that read the timeline color space instead of the node graph, the Color Warper among them, stay usable that way. If Resolve ever allowed custom timeline color spaces, this step would go away.
+   Resolve has no way to declare a custom working space, so the timeline has to borrow an existing one. DWG is the closest wide gamut to OSDwg, and ACEScct the closest transfer function to Log8P413. Tools that use the timeline color space to adapt the node output, the Color Warper among them, stay usable that way. If Resolve ever allowed custom timeline color spaces, this step would be adjusted to fit the OSDwcs workflow better.
 3. Grade.
    Legacy video/log-based tools behave as expected, middle gray sits at **0.413**, near the Cineon convention they were designed around.
    Printer lights land on a clean stop grid: **8 printer-light points = 1 stop**.
