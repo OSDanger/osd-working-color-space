@@ -10,8 +10,7 @@
     v01 - 2026-10-24
 
 
-    Prints the OSD Log8P413 reference table and the comparison figures used
-    against the other log encodings.
+    Prints the OSD Log8P413 reference table vs. other log encodings.
 
     Every constant is transcribed from a published specification, and the tag
     in front of it names the source:

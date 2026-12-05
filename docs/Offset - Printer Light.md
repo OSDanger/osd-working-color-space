@@ -9,7 +9,7 @@ Date: 2026-10-24
 
 ## The step size
 
-One printer-light point in DaVinci Resolve moves the 10-bit signal by **7.5 code values**, out of a full-range maximum of 1023.
+One printer-light point (offset value of 1.00) in DaVinci Resolve moves the 10-bit signal by **7.5 code values**, out of a full-range maximum of 1023.
 
 $$1023 / 7.5 = 136.4$$
 
@@ -19,7 +19,9 @@ $$1 / 136.4 = 0.007331378299\ldots$$
 
 of the normalised $[0,1]$ range.
 
-This figure is a measurement taken in DaVinci Resolve, not a published specification. It is reproduced by moving the control one point and reading the change in code values.
+This figure is a measurement taken in DaVinci Resolve, not a published specification. It is reproduced by moving the offset wheel by a number of points and then reading the change in code values.
+
+
 
 ---
 
