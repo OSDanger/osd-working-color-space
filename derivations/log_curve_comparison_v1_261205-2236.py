@@ -12,11 +12,17 @@
     Prints the comparison table published in
     docs/Log Curves - Encoding Comparison.md
 
-    Encoder and decoder for every curve are transcribed from
-    [dctl]  OSD Transform v2.5.2, lin_to_* and *_to_lin functions.
+    Encoder and decoder for every curve follow the specification published
+    for that curve: ARRI for LogC3 and LogC4, Sony for S-Log3, Canon for
+    Log2 and Log3, Fujifilm for F-Log and F-Log2, RED for Log3G10, Apple for
+    Apple Log, DJI for D-Log and D-Log2, Blackmagic for BMD Film Gen 5 and
+    DaVinci Intermediate, and the ACES specification for ACEScct.
 
-    Code values are normalised the way the DCTL works: 1.0 is the top of a
-    full-range 10-bit container, 1023.
+    These formulas are public and are duplicated here so the table can be
+    checked without opening a single vendor PDF.
+
+    Code values are normalised so that 1.0 is the top of a full-range 10-bit
+    container, 1023.
 
     Every column of the table is derived from the encoder alone, except the
     clip value, which comes from the decoder:
@@ -294,28 +300,6 @@ def dl2_dec(y):
     return 475.0 / (2 ** dl2_m3 - 1.0) * (2 ** (dl2_m3 * y) - 1.0)
 
 
-# FilmLight T-Log ###########################################################
-# ############################################################################
-
-tl_a = 16.18437649
-tl_b = 0.075
-tl_c = 0.09232903
-tl_d = 0.55201266
-tl_e = 0.00570482
-
-
-def tl_enc(x):
-    if x < 0.0:
-        return tl_a * x + tl_b
-    return log(x + tl_e) * tl_c + tl_d
-
-
-def tl_dec(y):
-    if y < tl_b:
-        return (y - tl_b) / tl_a
-    return 2.718281828459045 ** ((y - tl_d) / tl_c) - tl_e
-
-
 # Fujifilm F-Log ############################################################
 # ############################################################################
 
@@ -422,7 +406,6 @@ curves = [
     ("Canon Log3", cl3_enc, cl3_dec, 0.0126),
     ("DJI D-Log", dl_enc, dl_dec, 0.0078),
     ("DJI D-Log2", dl2_enc, dl2_dec, dl2_o1),
-    ("FilmLight T-Log", tl_enc, tl_dec, None),
     ("Fujifilm F-Log", fl_enc, fl_dec, 0.00089),
     ("Fujifilm F-Log2", fl2_enc, fl2_dec, 0.000889),
     ("RED Log3G10", g10_enc, g10_dec, None),
@@ -467,7 +450,7 @@ checks = [
     ("osd round trip at code 0.5", abs(osd_enc(osd_dec(0.5)) - 0.5) < 1e-12),
     ("osd toe starts at -5 stops",
      abs(log2(0.18 / 0.005625) - 5.0) < 1e-12),
-    # the DCTL constants are rounded to six digits, hence the loose tolerance
+    # the published constants are rounded to six digits, hence the loose tolerance
     ("log3g10 clips at 1024x middle gray", abs(g10_dec(1.0) / 0.18 - 1024.0) < 0.05),
     ("clog3 round trip at code 0.5", abs(cl3_enc(cl3_dec(0.5)) - 0.5) < 1e-9),
     ("davinci intermediate: code 0 is linear 0", abs(di_dec(0.0)) < 1e-12),

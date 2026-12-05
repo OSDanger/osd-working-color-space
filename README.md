@@ -83,17 +83,9 @@ For the gamut: D65 white, and full containment of ARRI Wide Gamut 3 and 4, Sony 
 
 ### Why not DaVinci Wide Gamut Intermediate?
 
-|  | DWG | OSDwcs |
-| --- | --- | --- |
-| Code values per stop | ~72 at middle gray, ~75 in the highlights | 60, flat across the log segment |
-| One printer-light point | 1/9.6 stop at middle gray, 1/10 at the top | 1/8 stop |
-| Top of encoding | +9.12 stops over middle gray | +10.01 stops |
-| Shadows | goes deeper than OSDwcs | −5 stops, then a halving toe |
-| Middle gray | 0.336 (code 344) | 0.413 (code 422) |
-
-The offset grid is the real problem. A stop costs a different number of code values depending on where you are, so a fixed offset never lands on a clean step. OSDwcs holds 60 code values and 8 points per stop, everywhere in its log segment, down to −5 stops under middle gray.
-
-The other two are trade-offs rather than faults. DWG reaches the top of its encoding at +9.12 stops against +10.01, and it does go deeper in the shadows, so the total log range is close; what differs is where that range sits, and the tools I use live above middle gray. The middle gray position is a matter of habit: 0.336 sits well under the ~0.435 the Cineon convention uses, which is what legacy tools and my habits expect.
+- Offset adjustments do not equate to a photographic exposure response, simply because DaVinci Intermediate does not encode in a pure-log signal.
+- Middle gray sits too low for my taste. DWG puts it at 0.336 (code 344), well under the ~0.435 the Cineon convention uses, which is what legacy tools and my habits expect.
+- Even though middle gray sits a bit low in the signal, DaVinci Intermediate allocates a lot of its stop exposure range under middle gray, more than what we are used to seeing in standard log curves (see the [log curve comparison](docs/Log%20Curves%20-%20Encoding%20Comparison.md)). I prefer having a bit more usable range above middle gray for more targeted highlight adjustment.
 
 ### Why not ACEScct?
 
@@ -105,8 +97,6 @@ The other two are trade-offs rather than faults. DWG reaches the top of its enco
 
 - No toe at all, so nothing smooths the blacks under an extreme adjustment. It is the opposite failure of ACEScct.
 - Same problems with the AP1 gamut.
-
-Taken together, OSDwcs sits between the two ACES log curves: ACEScct's pure-log exposure response, with a toe that only starts 5 stops under middle gray, and a gamut wider than AP1, closer in feel to DaVinci Wide Gamut. D65 white, so no CAT in a Rec.709 or P3 pipeline.
 
 ## Still to explore
 
