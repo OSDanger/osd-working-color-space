@@ -116,8 +116,8 @@ The [white paper](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) has
 | `tools/luts/` | LUTs, same idea. |
 | `tools/ocio/` | OCIO configs, same idea. |
 | `docs/` | The white paper, the design notes, and the reference notes. |
-| `derivations/` | Python. The arithmetic behind every constant, and the verification script for every published figure. |
-| `plots/` | Python. Generates the figures used in `docs/` and `img/`. |
+| `derivations/` | Python, standard library only. The arithmetic behind every constant, and the verification script for every published figure. |
+| `plots/` | Python. Generates the figures used in `docs/` and `img/`. Needs `matplotlib`, `numpy` and `scipy`. |
 | `img/` | The figures themselves. |
 
 `tools/` holds everything DaVinci Resolve loads. The Python under `derivations/` and `plots/` is calculation and plotting code, not grading tooling.
