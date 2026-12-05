@@ -3,7 +3,6 @@
 How DaVinci Resolve's printer-light step is sized, and how OSD Log8P413 is built around it.
 
 Date: 2026-10-24
-<!-- Écrire que les premiers calcules de la constante du 7.5cv per printer light à été fait le 7 décembre 2026 ?  -->
 
 ---
 
@@ -33,7 +32,7 @@ $$12 \times 7.5 = 90$$
 
 code values per stop in 10-bit.
 
-<!-- voir dans la documentation officiel du cineon log de kodak si la pension the 90cv se trouve et en faire référence à la source -->
+The 90 is the Cineon convention rather than an estimate. Kodak's Cineon encoding puts reference black at code 95 and reference white at code 685, at 0.002 density per code value, against a negative gamma of 0.6. One scene stop moves the negative by $0.30103 \times 0.6 = 0.18062$ of density, and at 0.002 density per code value that is $0.18062 / 0.002 \approx 90$ code values.
 
 OSD Log8P413 instead sets the photographic stop to **8** printer-light points. With the step fixed at 7.5 code values, one stop is therefore
 
@@ -52,7 +51,7 @@ Per code value, OSD Log8P413 consequently resolves exposure more coarsely: one c
 | 1/8 stop | 1 | 7.5 | 0.00733138 |
 | 1 stop | 8 | 60 | 0.05865103 |
 
-**Confirmation.** Middle gray sits at 0.413, which is scene linear 0.18. Moving the printer light eight points should take it to 0.36 exactly, one stop. If it does not, the step size above is wrong.
+**Confirmation.** Middle gray sits at 0.413, which is scene linear 0.18. Eight points is $8 \times 7.5 / 1023 = 0.05865103$ of the normalised range, so one stop below middle gray lands at $0.413 - 0.05865103 = 0.35435$, code 362 in 10-bit. If a measurement in Resolve does not land there, the step size above is wrong.
 
 The step behaves as a fixed increment of the encoded signal rather than of exposure. That is what makes both statements true at once: the same step is 1/12 of a stop against a 90-code-per-stop encoding, and 1/8 of a stop against a 60-code-per-stop encoding. The eight-point check above tests this reading.
 
@@ -75,4 +74,5 @@ $$\log_2(x) + 1 = \text{one stop}$$
 ## Reference
 
 - Printer lights in DaVinci Resolve — Blackmagic Design forum thread: <https://forum.blackmagicdesign.com/viewtopic.php?f=21&t=33337>
+- Cineon encoding conventions (Kodak): reference black 95, reference white 685, 0.002 density per code value, negative gamma 0.6 — <https://en.wikipedia.org/wiki/Cineon>
 - Transfer functions, constants, and the printer-light step recomputed from them: [`derivations/log8p413_reference-calc_v1_261024-1752.py`](../derivations/log8p413_reference-calc_v1_261024-1752.py)

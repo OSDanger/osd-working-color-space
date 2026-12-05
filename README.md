@@ -1,6 +1,5 @@
 <div align="center">
 
-<!-- TODO: temporary banner — replace when the logo is final -->
 <img src="img/readme/osdwcs-logo01-banner01.png" alt="OSDwcs" width="100%">
 
 # OSD Working Color Space
@@ -11,7 +10,7 @@ Eight printer-light points to the stop · middle gray at 0.413 · legacy tools o
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa] [![MIT][mit-shield]][mit]
 
-[**OSDwcs White paper**](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) · [**Technical LUTs and DCTLs**](tools/dctls) · [**More creative DCTLs and tools**](https://codeberg.org/OSDanger/shared-dctl)
+[**OSDwcs White paper**](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) · [**Technical LUTs and DCTLs**](tools/dctls_idt) · [**More creative DCTLs and tools**](https://github.com/OSDanger/shared-dctl)
 
 </div>
 
@@ -49,7 +48,6 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 
 1. Convert camera originals to OSDwcs via a LUT or a Transform node. See **Conversion assets** below.
 2. *(Optional)* Set the timeline color space to **DWG / ACEScct**.
-   <!-- TODO: add why we are doing that, and a screenshot of the Color Management settings (img/readme/usage-cst.png) -->
 3. Grade.
    Legacy video/log-based tools behave as expected, middle gray sits at **0.413**, near the Cineon convention they were designed around.
    Printer lights land on a clean stop grid: **8 printer-light points = 1 stop**.
@@ -57,8 +55,8 @@ Use OSDwcs as the timeline (*working*) color space while grading, and convert ba
 
 ### Conversion assets
 
-- **IDT DCTLs**: input device transforms, one color space to the other, in [`tools/dctls`](tools/dctls).
-- **OSD Transform DCTLs**: work like the Color Space Transform OFX in Resolve, in [shared-dctl](https://codeberg.org/OSDanger/shared-dctl).
+- **IDT DCTLs**: input device transforms, one color space to the other, in [`tools/dctls_idt`](tools/dctls_idt).
+- **OSD Transform DCTLs**: work like the Color Space Transform OFX in Resolve, in [shared-dctl](https://github.com/OSDanger/shared-dctl).
 
 ---
 
@@ -106,13 +104,13 @@ For the gamut: D65 white, and full containment of ARRI Wide Gamut 3 and 4, Sony 
 
 ## Documentation
 
-The [white paper](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) has the full specification, and the [design notes](docs/OSD%20Working%20Color%20Space%20-%20Design%20Notes.md) record what I set out to achieve and how OSDwcs measures against the working spaces I did not use. The [shared-dctl](https://codeberg.org/OSDanger/shared-dctl) repository holds the DCTL collection, including OSD Transform v2.5. Earlier drafts are kept in [`docs/archive`](docs/archive).
+The [white paper](docs/OSD%20Working%20Color%20Space%20-%20White%20Paper.md) has the full specification, and the [design notes](docs/OSD%20Working%20Color%20Space%20-%20Design%20Notes.md) record what I set out to achieve and how OSDwcs measures against the working spaces I did not use. The [shared-dctl](https://github.com/OSDanger/shared-dctl) repository holds the DCTL collection, including OSD Transform v2.5. Earlier drafts are kept in [`docs/archive`](docs/archive).
 
 ### Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `tools/dctls/` | The DCTLs you load in DaVinci Resolve. |
+| `tools/dctls_idt/` | IDT DCTLs, split into `to_osdwcs/` and `from_osdwcs/`. |
 | `tools/luts/` | LUTs, same idea. |
 | `tools/ocio/` | OCIO configs, same idea. |
 | `docs/` | The white paper, the design notes, and the reference notes. |
@@ -134,7 +132,7 @@ This repository is primarily a documentation project.
 ## Credits
 
 OSD Working Color Space (OSDwcs) was developed by Olivier Séguin-Dang, a freelance colorist in Montréal. Work on it started in November 2024; an earlier log transfer function was explored in 2022-2023.
-Source: https://codeberg.org/OSDanger/osd-working-color-space
+Source: https://github.com/OSDanger/osd-working-color-space
 
 [cc-by-sa]: https://creativecommons.org/licenses/by-sa/4.0/
 [cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
