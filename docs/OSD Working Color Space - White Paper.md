@@ -3,16 +3,16 @@
 Date: 2026-06-19
 
 ## Intro
-**OSD Working Color Space**, also known as **OSDwcs**, is a scene-referred working color space that keeps **legacy color grading tools** usable in a color-managed workflow.
+**OSD Working Color Space**, also known as **OSDwcs**, is a scene-referred working color space designed to facilitate the use of **legacy color grading tools** within a modern color-managed workflow.
 
 **OSDwcs** consists of two primary components:
 1. **OSD Log8P413**: A logarithmic transfer function where **eight printer-light points** correspond precisely to **one stop** of exposure.
-2. **OSD Wide Gamut**: A working color gamut that holds the production gamuts listed below, without the unused volume of a wider one.
+2. **OSD Wide Gamut**: A working color gamut optimized to encompass industry-standard production gamuts without introducing excessive volume.
 
 ## OSD Log8P413 Transfer Function
-**OSD Log8P413** is an intermediate logarithmic encoding for color grading. Codes map one to one onto photographic stops across the log segment, which is what makes lift/gamma/gain/offset and printer lights behave predictably.
+**OSD Log8P413** is an intermediate logarithmic encoding designed for color grading. It is optimized for predictable behavior with legacy grading tools (LGGO), with a direct exposure-based relationship between code values and photographic stops, specifically tailored for printer-light (offset) workflows.
 
-**Eight printer-light points** are exactly one stop of exposure, so offset moves in even, repeatable density steps instead of approximating them.
+A defining characteristic of OSD Log8P413 is the alignment of **eight printer-light points** to exactly one stop of exposure. This allows for precise, repeatable density adjustments using standard offset controls.
 
 OSD Log8P413 is intended for internal processing and is not designed as a camera capture encoding or a delivery format.
 
@@ -20,11 +20,11 @@ ___
 
 ### Curve Characteristics
 
-OSD Log8P413 is piecewise, so values near zero and below stay numerically stable.
+OSD Log8P413 utilizes a piecewise function to ensure numerical stability for near-zero and negative values.
 
-The curve stays logarithmic as far down as it can. The break to the linear toe sits at the noise floor, and the log segment holds its full 60 code values per stop down to that point. Below it the toe halves its step with each further stop.
+The design philosophy prioritizes a pure logarithmic response across the widest usable range. The transition from the logarithmic curve to the linear toe is placed at the noise floor, and the log segment holds its full 60 code values per stop down to that point. Below the threshold the toe takes over, halving its step with each additional stop.
 
-The log response therefore reaches deep into the low end, and the linear segment, where the response departs from the log slope, is confined to the extreme noise floor.
+This extended logarithmic linearity ensures a photometric exposure response deep into the low end, restricting the linear segment—and potential density deviations—exclusively to the extreme noise floor.
 
 <div align="center">
   <img src="../img/whitepaper/osd-log8p413/osd-log8p413_encoding-transfer-function.png" alt="OSD Log8P413" width="500"/>
@@ -106,9 +106,9 @@ ___
 
 ## OSD Wide Gamut
 
-**OSD Wide Gamut** (OSDwg) fixes the primaries of the OSD Working Color Space. It is wide enough that valid scene data does not clip, and no wider.
+**OSD Wide Gamut** (OSDwg) defines the color primaries used in the OSD Working Color Space. The gamut is engineered to be sufficiently wide to prevent gamut clipping of valid scene data while minimizing unused volume.
 
-OSDwg contains the production camera gamuts it is built around: **ARRI Wide Gamut 3**, **ARRI Wide Gamut 4** and **Sony S-Gamut3.Cine**. It also contains ACES AP1 and the standard display gamuts.
+OSDwg is explicitly optimized to fully encompass key production camera gamuts, including **ARRI Wide Gamut 3**, **ARRI Wide Gamut 4**, and **Sony S-Gamut3.Cine**. Intermediate gamuts such as **ACES AP1**—as well as standard display gamuts—are also fully contained within OSDwg.
 
 All chromaticity values are defined using the **CIE 1931 2 Degree Standard Observer**.
 
@@ -154,6 +154,8 @@ $$ \begin{bmatrix} R_{\mathrm{OSDwg}} \\ G_{\mathrm{OSDwg}} \\ B_{\mathrm{OSDwg}
 
 
 ### OSDwg to ACES AP0 Conversion
+
+Both ACES matrices below are derived rather than measured. OSDwg to CIE XYZ is built from the primaries listed above and the D65 white point, and ACES AP0 to CIE XYZ from the AP0 primaries and the ACES white point (0.32168, 0.33767). Adapting AP0 from the ACES white point to D65 with CAT02, then applying the inverse of the OSDwg matrix, gives AP0 to OSDwg; the other direction is its inverse. The result reproduces the precomputed matrix in [`IDT ACES2065-1 to OSDwcs.dctl`](../tools/dctls_idt/to_osdwcs/IDT%20ACES2065-1%20to%20OSDwcs.dctl), so the document and the DCTL can be checked against each other.
 
 When converting OSD Wide Gamut to ACES AP0 (SMPTE ST 2065-1), a CAT02 chromatic adaptation is applied to convert from the D65 white point to the ACES white point.
 The conversion from OSD Wide Gamut to ACES AP0 is defined as follows:

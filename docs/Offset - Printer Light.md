@@ -4,6 +4,8 @@ How DaVinci Resolve's printer-light step is sized, and how OSD Log8P413 is built
 
 Date: 2026-10-24
 
+The 7.5 code-value step was first measured on 7 December 2024.
+
 ---
 
 ## The step size
